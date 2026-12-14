@@ -618,7 +618,8 @@ fieldset[hidden]{display:none}
 .field.invalid .err{display:block}
 .radio-row{display:flex;gap:12px;margin-top:10px;flex-wrap:wrap}
 .radio-pill{position:relative}
-.radio-pill input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.radio-pill input{position:absolute;inset:0;cursor:pointer;appearance:none;-webkit-appearance:none;
+  background:transparent;border:none;margin:0}
 .radio-pill span{display:inline-flex;align-items:center;min-height:46px;padding:11px 24px;border:1.5px solid #a9adc4;
   border-radius:999px;font-weight:700;color:var(--navy);background:rgba(255,255,255,.5)}
 .radio-pill input:checked+span{background:var(--navy);color:#fff;border-color:var(--navy)}
@@ -776,13 +777,13 @@ fieldset{min-width:0}
     <div>
       <p class="kicker">06 / Sea parte del encuentro</p>
       <h2>¡Regístrese hoy!</h2>
-      <p class="lead" style="margin-top:16px">Tres pasos para iniciar su prerregistro al Congreso.
-        El formulario se abre en una página segura de Google y toma menos de tres minutos.</p>
+      <p class="lead" style="margin-top:16px">Complete su prerregistro aquí mismo, en tres pasos y sin
+        salir de esta página. Toma menos de tres minutos.</p>
       <div class="reg-status">
         <div>
           <small>Prerregistro abierto</small>
-          <p>Al completar el formulario, sus datos llegarán al equipo organizador, que los recibirá en su
-            hoja de registro para dar seguimiento a su asistencia, hospedaje y acompañante.</p>
+          <p>Al enviar el formulario, sus datos llegarán directamente al equipo organizador para dar
+            seguimiento a su asistencia, hospedaje y acompañante.</p>
         </div>
         <div>
           <details>
@@ -800,51 +801,162 @@ fieldset{min-width:0}
       </div>
     </div>
 
-    <div class="form-card">
+    <div class="form-card" id="formCard">
       <div class="stepper" aria-label="Pasos del prerregistro">
-        <span class="on">1. Sus datos</span>
-        <span>2. Su visita</span>
-        <span>3. Consentimiento</span>
+        <span class="on" data-step-ind="1">1. Sus datos</span>
+        <span data-step-ind="2">2. Su visita</span>
+        <span data-step-ind="3">3. Consentimiento</span>
       </div>
 
-      <ol class="reg-steps">
-        <li>
-          <span class="reg-step-num" aria-hidden="true">1</span>
-          <div>
-            <h3>Sus datos</h3>
-            <p>Título, nombre y apellidos, correo electrónico, celular con lada, empresa o centro de
-              reparación, cargo y ciudad de origen. A ese correo recibirá su confirmación.</p>
+      <form id="regForm" novalidate>
+        <!-- Paso 1 -->
+        <fieldset data-step="1">
+          <p class="form-note">Los campos marcados con * son obligatorios.</p>
+          <div class="fields">
+            <div class="field full" data-field="titulo">
+              <legend>Título *</legend>
+              <div class="radio-row" role="radiogroup" aria-label="Título">
+                <label class="radio-pill"><input type="radio" name="titulo" value="Sr."><span>Sr.</span></label>
+                <label class="radio-pill"><input type="radio" name="titulo" value="Sra."><span>Sra.</span></label>
+                <label class="radio-pill"><input type="radio" name="titulo" value="Dr."><span>Dr.</span></label>
+                <label class="radio-pill"><input type="radio" name="titulo" value="Dra."><span>Dra.</span></label>
+                <label class="radio-pill"><input type="radio" name="titulo" value="Lic."><span>Lic.</span></label>
+                <label class="radio-pill"><input type="radio" name="titulo" value="Ing."><span>Ing.</span></label>
+                <label class="radio-pill"><input type="radio" name="titulo" value="Otro"><span>Otro</span></label>
+              </div>
+              <p class="err">Seleccione su título.</p>
+            </div>
+            <div class="field" data-field="nombre">
+              <label for="f-nombre">Nombre(s) *</label>
+              <input type="text" id="f-nombre" name="nombre" autocomplete="given-name">
+              <p class="err">Capture su nombre.</p>
+            </div>
+            <div class="field" data-field="apellido1">
+              <label for="f-apellido1">Primer apellido *</label>
+              <input type="text" id="f-apellido1" name="apellido1" autocomplete="family-name">
+              <p class="err">Capture su primer apellido.</p>
+            </div>
+            <div class="field">
+              <label for="f-apellido2">Segundo apellido</label>
+              <input type="text" id="f-apellido2" name="apellido2" autocomplete="additional-name">
+            </div>
+            <div class="field" data-field="correo">
+              <label for="f-correo">Correo electrónico *</label>
+              <input type="email" id="f-correo" name="correo" autocomplete="email" inputmode="email" placeholder="nombre@empresa.com">
+              <p class="hint">A este correo recibirá su confirmación.</p>
+              <p class="err">Capture un correo electrónico válido.</p>
+            </div>
+            <div class="field" data-field="celular">
+              <label for="f-celular">Celular (con lada) *</label>
+              <input type="tel" id="f-celular" name="celular" autocomplete="tel" inputmode="tel" placeholder="55 1234 5678">
+              <p class="err">Capture su celular con lada (10 dígitos).</p>
+            </div>
+            <div class="field" data-field="empresa">
+              <label for="f-empresa">Empresa o centro de reparación *</label>
+              <input type="text" id="f-empresa" name="empresa" autocomplete="organization">
+              <p class="err">Capture su empresa o centro de reparación.</p>
+            </div>
+            <div class="field" data-field="ciudad">
+              <label for="f-ciudad">Ciudad de origen *</label>
+              <input type="text" id="f-ciudad" name="ciudad" autocomplete="address-level2">
+              <p class="err">Capture su ciudad de origen.</p>
+            </div>
+            <div class="field">
+              <label for="f-cargo">Cargo</label>
+              <input type="text" id="f-cargo" name="cargo" autocomplete="organization-title">
+            </div>
           </div>
-        </li>
-        <li>
-          <span class="reg-step-num" aria-hidden="true">2</span>
-          <div>
-            <h3>Su visita</h3>
-            <p>Fechas de llegada y salida, si requiere hospedaje y tipo de habitación, si llevará
-              acompañante y su nombre, además de restricciones alimentarias y necesidades especiales
-              o de accesibilidad.</p>
-          </div>
-        </li>
-        <li>
-          <span class="reg-step-num" aria-hidden="true">3</span>
-          <div>
-            <h3>Consentimiento</h3>
-            <p>Autorización para usar sus datos en la gestión de su prerregistro, hospedaje y
-              participación, conforme al <a href="#privacidad">aviso de privacidad</a>. Recuerde que el
-              prerregistro <strong>no garantiza su lugar</strong>: el equipo organizador le confirmará
-              por correo electrónico.</p>
-          </div>
-        </li>
-      </ol>
+        </fieldset>
 
-      <p class="reg-cta">
-        <a class="btn btn-gold reg-cta-btn" href="https://docs.google.com/forms/d/e/1FAIpQLScnZ61rHKRYo8rTRtcuP4Ylh05r-5tpZDdwDluPS14-glpeUw/viewform" target="_blank" rel="noopener">
-          Ir al formulario de prerregistro
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
-        </a>
-      </p>
-      <p class="reg-cta-note">El formulario se abre en una pestaña nueva. Al enviarlo, sus datos llegan
-        directamente al equipo organizador.</p>
+        <!-- Paso 2 -->
+        <fieldset data-step="2" hidden>
+          <p class="form-note">Cuéntenos cómo será su visita al Congreso.</p>
+          <div class="fields">
+            <div class="field">
+              <label for="f-llegada">Fecha de llegada</label>
+              <input type="date" id="f-llegada" name="llegada" value="2027-03-09" min="2027-03-01" max="2027-03-12">
+            </div>
+            <div class="field" data-field="salida">
+              <label for="f-salida">Fecha de salida</label>
+              <input type="date" id="f-salida" name="salida" value="2027-03-12" min="2027-03-09" max="2027-03-20">
+              <p class="err">La fecha de salida no puede ser anterior a la de llegada.</p>
+            </div>
+            <div class="field full" data-field="hospedaje">
+              <legend>¿Requiere hospedaje? *</legend>
+              <div class="radio-row" role="radiogroup" aria-label="¿Requiere hospedaje?">
+                <label class="radio-pill"><input type="radio" name="hospedaje" value="Sí"><span>Sí</span></label>
+                <label class="radio-pill"><input type="radio" name="hospedaje" value="No"><span>No</span></label>
+              </div>
+              <p class="err">Indique si requiere hospedaje.</p>
+            </div>
+            <div class="field full cond" id="condHabitacion" data-field="habitacion" hidden>
+              <legend>Tipo de habitación *</legend>
+              <div class="radio-row" role="radiogroup" aria-label="Tipo de habitación">
+                <label class="radio-pill"><input type="radio" name="habitacion" value="Sencilla"><span>Sencilla</span></label>
+                <label class="radio-pill"><input type="radio" name="habitacion" value="Doble"><span>Doble</span></label>
+              </div>
+              <p class="err">Seleccione el tipo de habitación.</p>
+            </div>
+            <div class="field full" data-field="acompanante">
+              <legend>¿Lleva acompañante? *</legend>
+              <div class="radio-row" role="radiogroup" aria-label="¿Lleva acompañante?">
+                <label class="radio-pill"><input type="radio" name="acompanante" value="Sí"><span>Sí</span></label>
+                <label class="radio-pill"><input type="radio" name="acompanante" value="No"><span>No</span></label>
+              </div>
+              <p class="err">Indique si llevará acompañante.</p>
+            </div>
+            <div class="field full cond" id="condAcompanante" data-field="nombreAcompanante" hidden>
+              <label for="f-acompanante">Nombre completo del acompañante *</label>
+              <input type="text" id="f-acompanante" name="nombreAcompanante">
+              <p class="err">Capture el nombre de su acompañante.</p>
+            </div>
+            <div class="field full">
+              <label for="f-alimentarias">Restricciones alimentarias</label>
+              <textarea id="f-alimentarias" name="alimentarias" rows="2" placeholder="Alergias, dieta especial, etc. (opcional)"></textarea>
+            </div>
+            <div class="field full">
+              <label for="f-necesidades">Necesidades especiales o de accesibilidad</label>
+              <textarea id="f-necesidades" name="necesidades" rows="2" placeholder="Cuéntenos cómo podemos apoyarle (opcional)"></textarea>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Paso 3 -->
+        <fieldset data-step="3" hidden>
+          <p class="form-note">Revise su información antes de enviarla.</p>
+          <div class="summary-box"><dl id="summaryList"></dl></div>
+          <label class="consent" data-field="consentimiento">
+            <input type="checkbox" id="f-consentimiento" name="consentimiento">
+            <span>Sí, acepto que mis datos se utilicen para gestionar mi prerregistro, hospedaje y
+              participación en el 6to Congreso Collision Centers 2027, conforme al
+              <a href="#privacidad">aviso de privacidad</a>. Entiendo que el prerregistro
+              <strong>no garantiza mi lugar</strong> y que el equipo organizador me confirmará
+              por correo electrónico. *</span>
+          </label>
+          <p class="err" id="consentErr" style="margin-top:10px">Debe aceptar el consentimiento para enviar su prerregistro.</p>
+          <div class="form-alert" id="formAlert" role="alert"></div>
+        </fieldset>
+
+        <div class="form-foot">
+          <span class="step-count" id="stepCount">Paso 1 de 3</span>
+          <div class="form-actions">
+            <button type="button" class="btn btn-back" id="btnBack" hidden>← Atrás</button>
+            <button type="button" class="btn btn-gold" id="btnNext">Continuar →</button>
+            <button type="submit" class="btn btn-gold" id="btnSubmit" hidden>Enviar prerregistro</button>
+          </div>
+        </div>
+      </form>
+
+      <div class="thanks" id="thanks" role="status">
+        <div class="check" aria-hidden="true">✓</div>
+        <h3>¡Gracias por registrarse!</h3>
+        <p id="thanksText">Recibimos su prerregistro al 6to Congreso Collision Centers 2027.</p>
+        <p>El equipo organizador revisará su solicitud y le confirmará por correo electrónico si su
+          registro quedó aceptado, junto con los detalles de hospedaje y llegada. Recuerde que el
+          prerregistro no garantiza su lugar hasta recibir esa confirmación; revise también su carpeta
+          de correo no deseado.</p>
+        <p style="margin-top:22px"><a class="btn btn-navy" href="#agenda">Ver la agenda del Congreso</a></p>
+      </div>
 
       <div class="faq-link-row">
         <a href="#preguntas">? Preguntas frecuentes</a>
@@ -869,10 +981,9 @@ fieldset{min-width:0}
     <div class="faq-list" id="faqList">
       <details class="faq-item" data-cat="registro" open>
         <summary>¿Cómo me registro al Congreso?<span class="plus" aria-hidden="true">+</span></summary>
-        <div class="a">Vaya a la sección <a href="#registro">Prerregistro</a> de esta página y toque
-          «Ir al formulario de prerregistro»: se abrirá el formulario en una pestaña nueva, con tres pasos
-          (sus datos, su visita y consentimiento), y toma menos de tres minutos. Al enviarlo, sus datos
-          llegan directamente al equipo organizador.</div>
+        <div class="a">En la sección <a href="#registro">Prerregistro</a> de esta misma página complete
+          el formulario en tres pasos (sus datos, su visita y consentimiento); toma menos de tres minutos
+          y no necesita salir de la página. Al enviarlo, sus datos llegan directamente al equipo organizador.</div>
       </details>
       <details class="faq-item" data-cat="registro">
         <summary>¿El prerregistro garantiza mi lugar?<span class="plus" aria-hidden="true">+</span></summary>
@@ -1154,6 +1265,198 @@ fieldset{min-width:0}
   $$("[data-faq-cat]").forEach(function(a){
     a.addEventListener("click", function(){ setFaqCat(a.dataset.faqCat); });
   });
+
+
+  /* ---------- Prerregistro en la landing (3 pasos) ---------- */
+  var form = $("#regForm");
+  if (form) {
+    var ENDPOINT = "https://docs.google.com/forms/d/e/1FAIpQLScnZ61rHKRYo8rTRtcuP4Ylh05r-5tpZDdwDluPS14-glpeUw/formResponse";
+    var step = 1, TOTAL = 3;
+    var fieldsets = $$("fieldset[data-step]", form);
+    var indicators = $$("[data-step-ind]");
+    var btnBack = $("#btnBack"), btnNext = $("#btnNext"), btnSubmit = $("#btnSubmit");
+    var stepCount = $("#stepCount"), alertBox = $("#formAlert");
+
+    function val(name) {
+      var el = form.elements[name];
+      if (!el) return "";
+      if (el.length && el[0] && el[0].type === "radio") {
+        for (var i = 0; i < el.length; i++) if (el[i].checked) return el[i].value;
+        return "";
+      }
+      return (el.value || "").trim();
+    }
+    function setInvalid(key, bad) {
+      var wrap = form.querySelector('[data-field="' + key + '"]');
+      if (wrap) wrap.classList.toggle("invalid", !!bad);
+      return !bad;
+    }
+    function showStep(n) {
+      step = n;
+      fieldsets.forEach(function(fs){ fs.hidden = +fs.dataset.step !== n; });
+      indicators.forEach(function(ind){
+        var i = +ind.dataset.stepInd;
+        ind.classList.toggle("on", i === n);
+        ind.classList.toggle("done", i < n);
+      });
+      btnBack.hidden = n === 1;
+      btnNext.hidden = n === TOTAL;
+      btnSubmit.hidden = n !== TOTAL;
+      stepCount.textContent = "Paso " + n + " de " + TOTAL;
+      if (n === TOTAL) buildSummary();
+    }
+    function scrollToCard() {
+      var card = $("#formCard");
+      if (card) card.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    }
+    function firstInvalidFocus() {
+      var bad = form.querySelector(".field.invalid input, .field.invalid textarea, .field.invalid select");
+      if (bad) bad.focus({ preventScroll: true });
+    }
+
+    function validateStep(n) {
+      var ok = true;
+      if (n === 1) {
+        ok = setInvalid("titulo", !val("titulo")) && ok;
+        ok = setInvalid("nombre", !val("nombre")) && ok;
+        ok = setInvalid("apellido1", !val("apellido1")) && ok;
+        ok = setInvalid("correo", !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val("correo"))) && ok;
+        ok = setInvalid("celular", val("celular").replace(/\D/g, "").length < 10) && ok;
+        ok = setInvalid("empresa", !val("empresa")) && ok;
+        ok = setInvalid("ciudad", !val("ciudad")) && ok;
+      } else if (n === 2) {
+        ok = setInvalid("hospedaje", !val("hospedaje")) && ok;
+        if (val("hospedaje") === "Sí") ok = setInvalid("habitacion", !val("habitacion")) && ok;
+        ok = setInvalid("acompanante", !val("acompanante")) && ok;
+        if (val("acompanante") === "Sí") ok = setInvalid("nombreAcompanante", !val("nombreAcompanante")) && ok;
+        var ll = val("llegada"), sa = val("salida");
+        ok = setInvalid("salida", !!(ll && sa && sa < ll)) && ok;
+      } else if (n === 3) {
+        var consent = $("#f-consentimiento").checked;
+        $("#consentErr").style.display = consent ? "none" : "block";
+        ok = consent && ok;
+      }
+      if (!ok) firstInvalidFocus();
+      return ok;
+    }
+
+    function fmtDate(iso) {
+      if (!iso) return "—";
+      var p = iso.split("-");
+      var meses = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+      return +p[2] + " de " + meses[+p[1] - 1] + " de " + p[0];
+    }
+    function buildSummary() {
+      var rows = [
+        ["Asistente", [val("titulo"), val("nombre"), val("apellido1"), val("apellido2")].filter(Boolean).join(" ")],
+        ["Correo", val("correo")],
+        ["Celular", val("celular")],
+        ["Empresa", val("empresa")],
+        ["Ciudad de origen", val("ciudad")],
+        ["Cargo", val("cargo") || "—"],
+        ["Llegada", fmtDate(val("llegada"))],
+        ["Salida", fmtDate(val("salida"))],
+        ["Hospedaje", val("hospedaje") === "Sí" ? "Sí · Habitación " + (val("habitacion") || "").toLowerCase() : "No"],
+        ["Acompañante", val("acompanante") === "Sí" ? val("nombreAcompanante") : "No"],
+        ["Restricciones alimentarias", val("alimentarias") || "—"],
+        ["Necesidades especiales", val("necesidades") || "—"]
+      ];
+      $("#summaryList").innerHTML = rows.map(function(r){
+        return "<dt>" + r[0] + "</dt><dd></dd>";
+      }).join("");
+      var dds = $$("#summaryList dd");
+      rows.forEach(function(r, i){ dds[i].textContent = r[1]; });
+    }
+
+    /* Campos condicionales */
+    function syncCond() {
+      $("#condHabitacion").hidden = val("hospedaje") !== "Sí";
+      $("#condAcompanante").hidden = val("acompanante") !== "Sí";
+    }
+    $$('input[name="hospedaje"], input[name="acompanante"]', form).forEach(function(r){
+      r.addEventListener("change", syncCond);
+    });
+    /* Limpiar error al corregir */
+    form.addEventListener("input", function(e){
+      var wrap = e.target.closest ? e.target.closest("[data-field]") : null;
+      if (wrap) wrap.classList.remove("invalid");
+      if (e.target.id === "f-consentimiento") $("#consentErr").style.display = "none";
+    });
+    form.addEventListener("change", function(e){
+      var wrap = e.target.closest ? e.target.closest("[data-field]") : null;
+      if (wrap) wrap.classList.remove("invalid");
+    });
+
+    btnNext.addEventListener("click", function(){
+      if (!validateStep(step)) return;
+      showStep(Math.min(TOTAL, step + 1));
+      scrollToCard();
+    });
+    btnBack.addEventListener("click", function(){
+      showStep(Math.max(1, step - 1));
+      scrollToCard();
+    });
+
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      alertBox.classList.remove("show");
+      if (!validateStep(1)) { showStep(1); scrollToCard(); return; }
+      if (!validateStep(2)) { showStep(2); scrollToCard(); return; }
+      if (!validateStep(3)) return;
+
+      var data = new URLSearchParams();
+      data.append("entry.159221331", val("titulo"));
+      data.append("entry.131321845", val("nombre"));
+      data.append("entry.520074061", val("apellido1"));
+      data.append("entry.1837861674", val("apellido2"));
+      data.append("entry.1742641919", val("correo"));
+      data.append("entry.2021543803", val("celular"));
+      data.append("entry.990525024", val("empresa"));
+      data.append("entry.573669799", val("ciudad"));
+      data.append("entry.1408184950", val("cargo"));
+      [["llegada", "entry.1124709216"], ["salida", "entry.1771929210"]].forEach(function(pair){
+        var iso = val(pair[0]);
+        if (iso) {
+          var p = iso.split("-");
+          data.append(pair[1] + "_year", p[0]);
+          data.append(pair[1] + "_month", String(+p[1]));
+          data.append(pair[1] + "_day", String(+p[2]));
+        }
+      });
+      data.append("entry.1196683061", val("hospedaje"));
+      if (val("hospedaje") === "Sí") data.append("entry.23451685", val("habitacion"));
+      data.append("entry.1093660850", val("acompanante"));
+      if (val("acompanante") === "Sí") data.append("entry.1844263906", val("nombreAcompanante"));
+      data.append("entry.537620412", val("alimentarias"));
+      data.append("entry.874217435", val("necesidades"));
+      data.append("entry.1170695957", "Sí, acepto");
+
+      btnSubmit.disabled = true;
+      btnSubmit.textContent = "Enviando…";
+      fetch(ENDPOINT, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: data.toString()
+      }).then(function(){
+        form.hidden = true;
+        indicators.forEach(function(ind){ ind.classList.remove("on"); ind.classList.add("done"); });
+        var nombre = val("nombre");
+        if (nombre) $("#thanksText").textContent =
+          "Recibimos su prerregistro, " + nombre + ". ¡Nos vemos en Puerto Morelos!";
+        $("#thanks").classList.add("show");
+        scrollToCard();
+      }).catch(function(){
+        btnSubmit.disabled = false;
+        btnSubmit.textContent = "Enviar prerregistro";
+        alertBox.textContent = "No pudimos enviar su prerregistro. Revise su conexión a internet e inténtelo de nuevo; sus datos siguen capturados en esta página.";
+        alertBox.classList.add("show");
+      });
+    });
+
+    syncCond();
+    showStep(1);
+  }
 
 })();
 </script>
