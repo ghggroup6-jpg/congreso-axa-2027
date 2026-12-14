@@ -50,11 +50,6 @@ header{position:fixed;inset:0 0 auto 0;z-index:60;background:rgba(0,0,125,.96);b
   border-bottom:1px solid rgba(255,255,255,.14)}
 .header-in{display:flex;align-items:center;gap:22px;min-height:66px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;margin-right:auto;padding:8px 0}
-.axa-logo{position:relative;flex:none;display:flex;align-items:flex-end;border:2px solid #fff;color:#fff;
-  font-weight:900;font-style:italic;letter-spacing:-.05em;line-height:1}
-.axa-logo::after{content:"";position:absolute;top:-2px;background:var(--red);transform:rotate(36deg);transform-origin:top center}
-.brand .axa-logo{width:46px;height:46px;font-size:.92rem;padding:4px 5px}
-.brand .axa-logo::after{right:8px;width:3px;height:25px}
 .brand-text{line-height:1.15}
 .brand-text strong{display:block;font-size:.92rem;font-weight:800}
 .brand-text span{font-size:.72rem;color:#c9cbe8;letter-spacing:.06em;text-transform:uppercase}
@@ -74,8 +69,6 @@ nav.main a.cta:hover{background:var(--gold)}
 .hero-navy-wrap{background:#ececed;clip-path:polygon(0 0,100% 0,84% 100%,0 100%)}
 .hero-navy{height:100%;background:var(--navy);clip-path:polygon(0 0,calc(100% - 8px) 0,calc(84% - 8px) 100%,0 100%);
   padding:132px 14% 60px max(20px,calc(50vw - 570px))}
-.axa-logo-hero{width:118px;height:118px;border-width:3px;font-size:2.15rem;padding:8px 10px}
-.axa-logo-hero::after{top:-3px;right:19px;width:5px;height:64px}
 .hero-title-col{padding:118px max(20px,calc(50vw - 570px)) 52px 5%;text-align:right}
 .hero-title-wrap{position:relative}
 .hero h1{position:relative;z-index:1;color:#fff;font-family:Georgia,"Times New Roman",serif;font-weight:700;
@@ -128,9 +121,7 @@ nav.main a.cta:hover{background:var(--gold)}
 @media (max-width:860px){
   .hero-cover{grid-template-columns:1fr}
   .hero-navy-wrap{clip-path:polygon(0 0,100% 0,100% calc(100% - 24px),0 100%)}
-  .hero-navy{clip-path:polygon(0 0,100% 0,100% calc(100% - 32px),0 100%);padding:94px 20px 54px}
-  .axa-logo-hero{width:86px;height:86px;font-size:1.55rem}
-  .axa-logo-hero::after{right:14px;width:4px;height:46px}
+  .hero-navy{clip-path:polygon(0 0,100% 0,100% calc(100% - 32px),0 100%);padding:86px 20px 34px}
   .hero-title-col{padding:36px 20px 44px;text-align:left}
   .hero h1,.hero-ghost{font-size:clamp(2rem,9.6vw,2.6rem)}
   .hero-ghost{right:auto;left:4px}
@@ -239,7 +230,6 @@ nav.main a.cta:hover{background:var(--gold)}
 <header>
   <div class="wrap header-in">
     <a class="brand" href="#inicio" aria-label="6to Congreso Collision Centers 2027, ir al inicio">
-      <span class="axa-logo" aria-hidden="true">AXA</span>
       <span class="brand-text"><strong>Collision Centers 2027</strong><span>6to Congreso · AXA Autos</span></span>
     </a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav" aria-label="Abrir menú">☰</button>
@@ -262,7 +252,6 @@ nav.main a.cta:hover{background:var(--gold)}
   <div class="hero-cover">
     <div class="hero-navy-wrap">
       <div class="hero-navy">
-        <span class="axa-logo axa-logo-hero" role="img" aria-label="AXA">AXA</span>
       </div>
     </div>
     <div class="hero-title-col">
@@ -1018,7 +1007,6 @@ fieldset{min-width:0}
     <div class="foot-grid">
       <div>
         <a class="brand" href="#inicio" aria-label="Volver al inicio">
-          <span class="axa-logo" aria-hidden="true">AXA</span>
           <span class="brand-text"><strong>Collision Centers 2027</strong><span>6to Congreso · AXA Autos</span></span>
         </a>
         <p>6to Congreso Collision Centers 2027<br>
